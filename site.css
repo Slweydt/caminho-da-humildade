@@ -346,3 +346,7 @@ h1, h2, h3 { letter-spacing: 0; }
 
 /* capas reais com proporção própria (06/12/2026) */
 .livro img, .indice img { aspect-ratio: auto; height: auto; object-fit: contain; }
+
+/* preços (06/12/2026) */
+.formatos .fmt .preco { display: block; color: var(--tinta); font-weight: 700; font-size: 1rem; margin-top: 0.15rem; }
+.preco-l { font-weight: 700; white-space: nowrap; }
