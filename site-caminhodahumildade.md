@@ -1,0 +1,1 @@
+06/12/2026: The day the world didnt end Kindle EN B0HTKBLZQ3 (US$4,99) preparado no repo local (en/books, en/index, en/links, img/capa-theday-en.jpg 600x960), NÃO publicado; aguarda "pode". Impresso EN só após 19/12 ("paperback coming soon"). Sérgio achou que complicamos/burocratizamos em outra conversa: ser breve.
