@@ -51,6 +51,7 @@
     if (!loja) return;
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'clique_loja', loja: loja, destino: h, pagina: location.pathname });
+    if (typeof gtag === 'function') gtag('event', 'conversion', { send_to: 'AW-18619296612/VFphCP_Y7cYdEOTWr65F', transport_type: 'beacon' });
   }, true);
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aviso);
