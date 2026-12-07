@@ -350,3 +350,8 @@ h1, h2, h3 { letter-spacing: 0; }
 /* preços (06/12/2026) */
 .formatos .fmt .preco { display: block; color: var(--tinta); font-weight: 700; font-size: 1rem; margin-top: 0.15rem; }
 .preco-l { font-weight: 700; white-space: nowrap; }
+
+/* aviso de cookies da medição de anúncios (07/12/2026) */
+.aviso-cookies { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 50; max-width: 34rem; margin: 0 auto; background: #fff; color: var(--tinta); border: 1px solid var(--linha); border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.12); padding: 0.9rem 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; }
+.aviso-cookies p { margin: 0; flex: 1 1 16rem; font-size: 0.95rem; line-height: 1.4; }
+.aviso-cookies .aviso-botoes { display: flex; gap: 0.5rem; }
