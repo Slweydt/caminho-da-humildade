@@ -30,6 +30,7 @@ GRUPOS = [
     {'pt-BR': '/livros/o-sindicato-do-submundo/', 'en': '/en/books/the-underworld-syndicate/', 'es': '/es/libros/el-sindicato-del-inframundo/'},
     {'pt-BR': '/livros/o-dia-que-o-mundo-nao-acabou/', 'en': '/en/books/the-day-the-world-didnt-end/', 'es': '/es/libros/el-dia-que-el-mundo-no-se-acabo/'},
     {'pt-BR': '/livros/avioes-livro-de-colorir/', 'en': '/en/books/airplanes-coloring-book/'},
+    {'pt-BR': '/livros/o-medo-nao-comanda-o-voo/', 'en': '/en/books/fear-is-not-in-command/', 'es': '/es/libros/el-miedo-no-comanda-el-vuelo/'},
     {'en': '/en/links/', 'es': '/es/links/'},
 ]
 
@@ -77,6 +78,8 @@ PAGINAS = {
        'Marina has worked at a supermarket for eleven years and helps anyone in need almost without thinking. A novel about the limits of goodwill. Paperback and Kindle.', 'capa-theday-en.jpg'),
  '/en/books/airplanes-coloring-book/': ('en', 'Airplanes Coloring Book for Kids Ages 4-8, by a real pilot',
        '30 big, easy airplane, helicopter and airport drawings for kids ages 4 to 8, with fun facts from a real pilot. Wings of Knowledge Collection, Vol. 1. Paperback.', 'capa-airplanes-en.jpg'),
+ '/en/books/fear-is-not-in-command/': ('en', 'Afraid of flying? Fear Is Not in Command, by a real pilot',
+       'Coloring book for teens and adults with a fear of flying: 30 drawings, from maintenance to arrival, explained by a pilot. By Sergio Weydt. Paperback coming soon.', 'capa-fear-en.jpg'),
  '/en/links/': ('en', 'Links · Sergio Weydt, author of The Path of Humility',
        'Where to find the books, the free app and the profiles of Sergio Weydt, author of The Path of Humility, a 30-day program, and of novels.', 'autor.jpg'),
  '/es/': ('es', 'Sergio Weydt, escritor y aviador · El Camino de la Humildad',
@@ -93,6 +96,8 @@ PAGINAS = {
        'El mito de Perséfone contado como ciencia ficción: la heredera de la empresa que alimenta al mundo desciende al inframundo de los datos. Trilogía completa en un volumen.', 'capa-sindicato-es.jpg'),
  '/es/libros/el-dia-que-el-mundo-no-se-acabo/': ('es', 'El día que el mundo no se acabó, novela de Sergio Weydt',
        'Marina trabaja desde hace once años en un supermercado y ayuda a quien lo necesita casi sin pensar. Una novela sobre los límites de la buena voluntad. Impreso y Kindle.', 'capa-eldia-es.jpg'),
+ '/es/libros/el-miedo-no-comanda-el-vuelo/': ('es', '¿Miedo a volar? El miedo no comanda el vuelo, de un aviador',
+       'Libro para colorear para jóvenes y adultos con miedo a volar: 30 dibujos, del mantenimiento al desembarque, explicados por un aviador. Impreso próximamente.', 'capa-miedo-es.jpg'),
  '/es/links/': ('es', 'Enlaces · Sergio Weydt, autor de El Camino de la Humildad',
        'Dónde encontrar los libros, la app gratuita y los perfiles de Sergio Weydt, autor de El Camino de la Humildad, un programa de 30 días, y de novelas.', 'autor.jpg'),
 }
@@ -138,6 +143,11 @@ LIVROS = [
       ed=[(P,'978-65-02-60936-1',[('uiclap','ua240475/')],None)]),
  dict(id='medo', pg='/livros/o-medo-nao-comanda-o-voo/', l='pt-BR', t='O medo não comanda o voo', st='Entender o voo para dominar o medo de voar', g=['Livro de colorir','Medo de voar','Aviação'], capa='capa-medo.jpg', col='50',
       ed=[(P,'978-65-02-62870-6',[('uiclap','ua247519/')],68)]),
+ # em breve (enviados à KDP em 29/12/2026): quando sair o link, preencher a loja com ('com','ASIN')
+ dict(id='fear', de='medo', pg='/en/books/fear-is-not-in-command/', l='en', t='Fear Is Not in Command', st='Understand Flight and Master Your Fear of Flying', g=['Coloring book','Fear of flying','Aviation'], capa='capa-fear-en.jpg', col='50',
+      ed=[(P,'9798158768828',[],68)]),
+ dict(id='miedo', de='medo', pg='/es/libros/el-miedo-no-comanda-el-vuelo/', l='es', t='El miedo no comanda el vuelo', st='Entender el vuelo para dominar el miedo a volar', g=['Libro para colorear','Miedo a volar','Aviación'], capa='capa-miedo-es.jpg', col='50',
+      ed=[(P,'9798158769962',[],68)]),
 ]
 POR_ID = {b['id']: b for b in LIVROS}
 bid = lambda b: f"{S}{b['pg']}#{b['id']}"
@@ -165,15 +175,15 @@ def livro(b):
         d['description'] = PAGINAS[b['pg']][2]
     if b.get('idade'): d['typicalAgeRange'] = b['idade']
     if b.get('col'):
-        d['isPartOf'] = {'@type': 'BookSeries', 'name': 'Coleção Asas do Saber' if b['l'] == 'pt-BR' else 'Wings of Knowledge Collection', 'url': S + '/livros/colecao-asas-do-saber/'}
+        d['isPartOf'] = {'@type': 'BookSeries', 'name': {'pt-BR': 'Coleção Asas do Saber', 'en': 'Wings of Knowledge Collection', 'es': 'Colección Alas del Saber'}[b['l']], 'url': S + '/livros/colecao-asas-do-saber/'}
         d['position'] = b['col']
     if b.get('de'): d['translationOfWork'] = {'@id': bid(POR_ID[b['de']])}
     trad = [{'@id': bid(o)} for o in LIVROS if o.get('de') == b['id']]
     if trad: d['workTranslation'] = trad
     ed = []
     for i, (fmt, isbn, lojas, pags) in enumerate(b['ed']):
-        e = {'@type': 'Book', '@id': bid(b) + ('-impresso' if fmt == P else '-ebook'), 'name': b['t'], 'bookFormat': fmt, 'inLanguage': b['l'], 'author': {'@id': AUTOR},
-             'sameAs': [LOJA[a] + c for a, c in lojas]}
+        e = {'@type': 'Book', '@id': bid(b) + ('-impresso' if fmt == P else '-ebook'), 'name': b['t'], 'bookFormat': fmt, 'inLanguage': b['l'], 'author': {'@id': AUTOR}}
+        if lojas: e['sameAs'] = [LOJA[a] + c for a, c in lojas]
         if isbn: e['isbn'] = isbn.replace('-', '')
         if pags: e['numberOfPages'] = pags
         ed.append(e)
