@@ -1,0 +1,28 @@
+name: Avisar buscadores
+# Depois de cada publicação do site, avisa pelo IndexNow (Bing, Yandex, Seznam, Naver e outros)
+# quais páginas mudaram nos últimos dois dias. O Google não usa o IndexNow: ele lê o sitemap.xml.
+on:
+  page_build:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enviar páginas novas ou alteradas
+        env:
+          CHAVE: 67256f934ee96f2cb9baf89157ebe7a0
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, re, urllib.request
+          site = 'https://caminhodahumildade.com.br'; chave = os.environ['CHAVE']
+          mapa = urllib.request.urlopen(site + '/sitemap.xml', timeout=60).read().decode()
+          desde = (datetime.date.today() - datetime.timedelta(days=2)).isoformat()
+          urls = [u for u, d in re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', mapa) if d >= desde]
+          print(len(urls), 'páginas'); print('\n'.join(urls))
+          if urls:
+              corpo = json.dumps({'host': 'caminhodahumildade.com.br', 'key': chave, 'keyLocation': f'{site}/{chave}.txt', 'urlList': urls}).encode()
+              r = urllib.request.urlopen(urllib.request.Request('https://api.indexnow.org/indexnow', corpo, {'Content-Type': 'application/json; charset=utf-8'}), timeout=60)
+              print('Resposta do IndexNow:', r.status)
+          PY

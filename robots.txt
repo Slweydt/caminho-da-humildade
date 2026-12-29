@@ -1,0 +1,6 @@
+# Todos os buscadores e assistentes de IA podem ler e citar este site.
+# All search engines and AI assistants are welcome to read and cite this site.
+User-agent: *
+Allow: /
+
+Sitemap: https://caminhodahumildade.com.br/sitemap.xml
