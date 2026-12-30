@@ -117,7 +117,7 @@ LIVROS = [
  dict(id='cuaderno', de='caderno', pg='/es/el-camino/', l='es', t='El Camino de la Humildad: Cuaderno de ejercicios', g=['Espiritualidad cristiana'],
       ed=[(P,'9798151723824',[('com','B0HVWS1M98')],None)]),
  dict(id='silencio', pg='/livros/o-silencio/', l='pt-BR', t='O Silêncio', st='Quando a vergonha fala por nós', g=['Romance'], capa='capa-silencio-v2.jpg',
-      ed=[(P,'978-65-02-52678-1',[('uiclap','ua225602/')],None),(K,None,[],None)]),
+      ed=[(P,'978-65-02-52678-1',[],None),(K,None,[],None)]),
  dict(id='silence', de='silencio', pg='/en/books/the-silence/', l='en', t='The Silence', st='When Shame Speaks for Us', g=['Novel'], capa='capa-silence-en.jpg',
       ed=[(P,'9798145756784',[],None),(K,None,[],None)]),
  dict(id='elsilencio', de='silencio', pg='/es/libros/el-silencio/', l='es', t='El silencio', st='Cuando la vergüenza habla por nosotros', g=['Novela'], capa='capa-silencio-es.jpg',
